@@ -1,0 +1,200 @@
+
+> # ============================================================
+> # DATA 3230: Module 10 -- Special Topic: Heatmaps and a First Look Beyond R
+> #
+> # Dr. Austin R. Brown's real DATA 3230 Textbook has exactly six chapters
+> # (confirmed directly from his site: abrown9008.github.io/DATA-3230-Textbook/),
+> # ending at Chapter 6, "Communicating Association Between Variables." There is
+> # no seventh chapter, and no chapter in his book covers heatmaps or surveys
+> # visualization tools beyond R. Module 10 is explicitly labeled a "Special
+> # Topic" in this course's own Schedule.md (Order 13), the one module in the
+> # sequence that is not a direct adaptation of one of his chapters. This
+> # script therefore builds standard, well-documented geom_tile() heatmap
+> # technique on ames_housing.csv, and pairs it with a real continuity point:
+> # the same style_group x bldg_type association Module 9 visualized as bar
+> # charts is revisited here as a heatmap, to show two real ways of
+> # visualizing the same categorical association.
+> #
+> # Every number below is real, live-verified output from ames_housing.csv.
+> # ============================================================
+> 
+> library(ggplot2)
+
+> library(scales)
+
+> library(viridis)
+
+> library(reshape2)
+
+> housing <- read.csv("ames_housing.csv")
+
+> cat("\n==== SECTION 0: A first look ====\n")
+
+==== SECTION 0: A first look ====
+
+> cat("\nnrow(housing)\n")
+
+nrow(housing)
+
+> print(nrow(housing))
+[1] 2413
+
+> # ============================================================
+> # SECTION 1: A real correlation matrix among ten numeric columns
+> # ============================================================
+> 
+> cat("\n==== SECTION 1: A real correlation matrix ====\n")
+
+==== SECTION 1: A real correlation matrix ====
+
+> num_vars <- c("sale_price", "gr_liv_area", "lot_area", "overall_qual",
++               "overall_cond", "year_built", "total_bsmt_sf", "garage_cars",
++               "full_bath", "bedroom_abvgr")
+
+> cat("\nAny real missing values in these ten columns?\n")
+
+Any real missing values in these ten columns?
+
+> print(colSums(is.na(housing[, num_vars])))
+   sale_price   gr_liv_area      lot_area  overall_qual  overall_cond    year_built total_bsmt_sf   garage_cars 
+            0             0             0             0             0             0             0             0 
+    full_bath bedroom_abvgr 
+            0             0 
+
+> cor_matrix <- cor(housing[, num_vars])
+
+> cat("\nReal correlation matrix, rounded to 2 decimals:\n")
+
+Real correlation matrix, rounded to 2 decimals:
+
+> print(round(cor_matrix, 2))
+              sale_price gr_liv_area lot_area overall_qual overall_cond year_built total_bsmt_sf garage_cars full_bath
+sale_price          1.00        0.74     0.28         0.79        -0.09       0.53          0.64        0.63      0.55
+gr_liv_area         0.74        1.00     0.25         0.55        -0.10       0.21          0.39        0.48      0.65
+lot_area            0.28        0.25     1.00         0.07        -0.03       0.01          0.21        0.17      0.12
+overall_qual        0.79        0.55     0.07         1.00        -0.09       0.56          0.51        0.57      0.50
+overall_cond       -0.09       -0.10    -0.03        -0.09         1.00      -0.40         -0.17       -0.19     -0.21
+year_built          0.53        0.21     0.01         0.56        -0.40       1.00          0.38        0.51      0.44
+total_bsmt_sf       0.64        0.39     0.21         0.51        -0.17       0.38          1.00        0.42      0.32
+garage_cars         0.63        0.48     0.17         0.57        -0.19       0.51          0.42        1.00      0.47
+full_bath           0.55        0.65     0.12         0.50        -0.21       0.44          0.32        0.47      1.00
+bedroom_abvgr       0.18        0.56     0.14         0.08         0.00      -0.04          0.09        0.13      0.38
+              bedroom_abvgr
+sale_price             0.18
+gr_liv_area            0.56
+lot_area               0.14
+overall_qual           0.08
+overall_cond           0.00
+year_built            -0.04
+total_bsmt_sf          0.09
+garage_cars            0.13
+full_bath              0.38
+bedroom_abvgr          1.00
+
+> # ============================================================
+> # SECTION 2: The raw heatmap (default, unthemed)
+> # ============================================================
+> 
+> cat("\n==== SECTION 2 (raw): A default geom_tile() heatmap ====\n")
+
+==== SECTION 2 (raw): A default geom_tile() heatmap ====
+
+> cor_long <- melt(cor_matrix)
+
+> names(cor_long) <- c("Var1", "Var2", "Correlation")
+
+> p_heatmap_raw <- ggplot(cor_long, aes(x = Var1, y = Var2, fill = Correlation)) +
++   geom_tile()
+
+> ggsave("module10_heatmap_raw.png", p_heatmap_raw, width = 9, height = 7, dpi = 150)
+
+> # ============================================================
+> # SECTION 3: The polished heatmap (viridis, real labels, clean theme)
+> # ============================================================
+> 
+> cat("\n==== SECTION 3 (polished): A titled, labeled, viridis heatmap ====\n")
+
+==== SECTION 3 (polished): A titled, labeled, viridis heatmap ====
+
+> cor_long$label <- sprintf("%.2f", cor_long$Correlation)
+
+> p_heatmap_final <- ggplot(cor_long, aes(x = Var1, y = Var2, fill = Correlation)) +
++   geom_tile(color = "white", linewidth = 0.6) +
++   geom_text(aes(label = label), size = 3, color = "white") +
++   scale_fill_viridis(option = "C", limits = c(-1, 1)) +
++   labs(
++     x = NULL, y = NULL, fill = "Real\nCorrelation",
++     title = "How Ten Real Housing Variables Correlate With Each Other",
++     subtitle = paste0("Ames, Iowa -- ", nrow(housing), " real home sales")
++   ) +
++   theme_minimal() +
++   theme(axis.text.x = element_text(angle = 40, hjust = 1))
+
+> ggsave("module10_heatmap_final.png", p_heatmap_final, width = 9.5, height = 7.5, dpi = 150)
+
+> cat("\nReal strongest pair (excluding the diagonal):\n")
+
+Real strongest pair (excluding the diagonal):
+
+> cor_no_diag <- cor_long[cor_long$Var1 != cor_long$Var2, ]
+
+> cor_no_diag <- cor_no_diag[order(-abs(cor_no_diag$Correlation)), ]
+
+> print(head(cor_no_diag, 2))
+           Var1         Var2 Correlation label
+4  overall_qual   sale_price   0.7873914  0.79
+31   sale_price overall_qual   0.7873914  0.79
+
+> # ============================================================
+> # SECTION 4: Revisiting Module 9's categorical pair as a heatmap
+> # ============================================================
+> 
+> cat("\n==== SECTION 4: style_group x bldg_type, revisited as a heatmap ====\n")
+
+==== SECTION 4: style_group x bldg_type, revisited as a heatmap ====
+
+> housing$style_group <- NA
+
+> housing$style_group[housing$house_style %in% c("1Story")] <- "One Story"
+
+> housing$style_group[housing$house_style %in% c("1.5Fin", "1.5Unf")] <- "One And A Half Story"
+
+> housing$style_group[housing$house_style %in% c("2Story")] <- "Two Story"
+
+> housing$style_group[housing$house_style %in% c("2.5Fin", "2.5Unf")] <- "Two And A Half Story"
+
+> housing$style_group[housing$house_style %in% c("SFoyer", "SLvl")] <- "Split Foyer Or Level"
+
+> count_table <- as.data.frame(table(housing$style_group, housing$bldg_type))
+
+> names(count_table) <- c("style_group", "bldg_type", "count")
+
+> cat("\nReal counts (same cross-tab Module 9 used):\n")
+
+Real counts (same cross-tab Module 9 used):
+
+> print(table(housing$style_group, housing$bldg_type))
+                      
+                       1Fam 2fmCon Duplex Twnhs TwnhsE
+  One And A Half Story  266     17      5     1      0
+  One Story             987     13     40    18    131
+  Split Foyer Or Level  149      3     12     9      8
+  Two And A Half Story   23      4      1     0      0
+  Two Story             577     15     20    65     49
+
+> p_cat_heatmap <- ggplot(count_table, aes(x = bldg_type, y = style_group, fill = count)) +
++   geom_tile(color = "white", linewidth = 0.6) +
++   geom_text(aes(label = count), size = 4, color = "white") +
++   scale_fill_viridis(option = "D") +
++   labs(
++     x = "Building Type", y = "House Style Group", fill = "Real\nCount",
++     title = "The Same Module 9 Association, Shown as a Heatmap Instead of Bars",
++     subtitle = paste0("Ames, Iowa -- ", nrow(housing), " real home sales")
++   ) +
++   theme_minimal()
+
+> ggsave("module10_categorical_heatmap.png", p_cat_heatmap, width = 9, height = 6, dpi = 150)
+
+> cat("\n==== Done. ====\n")
+
+==== Done. ====
