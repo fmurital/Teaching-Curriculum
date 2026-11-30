@@ -1,14 +1,20 @@
 # Module 8: Communicating Association: Quantitative Relationships
 
-## Where This Fits
+## Overview
 
 This module follows Dr. Austin R. Brown's DATA 3230 textbook Chapter 6, "Communicating Association Between Variables," section 6.2 only: the scatterplot, adding a regression line and equation, and faceting a scatterplot. Section 6.3 of his chapter (association between two categorical variables, grouped and stacked bar charts) belongs to Module 9, matching this course's own pre-existing folder structure, which already splits his Chapter 6 across two modules the same way Modules 6 and 7 split his Chapter 5.
 
 Every technique his section 6.2 teaches is taught here. Only the dataset changed, from his MLB team-level runs-and-homeruns data (`Lahman::Batting`, aggregated to one row per team per season) to our own `ames_housing.csv`, where each row is already a single real home sale, so no aggregation step is needed before building either chart.
 
-## What You Will Build
+## Learning Objectives
 
-A scatterplot of `sale_price` against `gr_liv_area` (above-ground living area), interpreted using the same four real criteria Brown's chapter uses (direction, form, strength, unusual characteristics); a simple linear regression line and its real equation, added directly to the chart with `ggpubr::stat_regline_equation()`; and the same scatterplot faceted into one panel per real calendar year, so you can see whether the real association holds up year by year.
+By the end of this module, students will be able to:
+
+1. Build a scatterplot of `sale_price` against `gr_liv_area`, interpreted using the same four real criteria Brown's chapter uses (direction, form, strength, unusual characteristics).
+2. Add a simple linear regression line and its real equation directly to a scatterplot with `ggpubr::stat_regline_equation()`.
+3. Facet a real scatterplot into one panel per real calendar year, to see whether a real association holds up year by year.
+4. Explain why this module's version of the technique needs no aggregation step first, unlike Brown's own team-season MLB example.
+5. Read a real regression's strength and form using the same four criteria applied earlier to the unfaceted scatterplot.
 
 ## Folder Contents
 
