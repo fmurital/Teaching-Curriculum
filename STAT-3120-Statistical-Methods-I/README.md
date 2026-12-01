@@ -21,20 +21,38 @@ emphasis on statistical coding software and real-world datasets.
 - [Syllabus](00_Course_Admin/Syllabus.md)
 - [Schedule](00_Course_Admin/Schedule.md)
 - [Modules](Modules/)
+  - [Module 1: Introduction to Inference and Confidence Intervals for Proportions](Modules/01_Introduction_to_Inference_and_CI_for_Proportions/)
+  - [Module 2: Confidence Intervals for Means](Modules/02_Confidence_Intervals_for_Means/)
+  - [Module 3: Introduction to Hypothesis Testing](Modules/03_Introduction_to_Hypothesis_Testing/)
+  - [Module 4: Hypothesis Testing for Two Means](Modules/04_Hypothesis_Testing_for_Two_Means/)
+  - [Module 5: Correlation and Regression](Modules/05_Correlation_and_Regression/)
+  - [Module 6: Categorical Variable Associations](Modules/06_Categorical_Variable_Associations/)
 - [Assignments](Assignments/)
 - [Exams](Exams/)
+- [Final Project](Final_Project/)
 - [Curriculum Resources](Curriculum_Resources/)
 
 ## Status
 
-Shell only. Professor Frankel has offered support on the methods
-sequence, and the module spine is set after I review the existing course
-materials and confirm the catalog description and textbook.
+Module spine, syllabus, and schedule are set. Built from a current
+STAT 3120 section's full Fall 2026 course materials (same course
+number, different section/instructor, shared by a colleague), reused
+where the content is accurate and well-developed, adapted into my own
+admin materials, R-only (dropping the SAS-based alternative versions of
+the same lessons, consistent with my other courses), and restructured
+to auto-grade the module quizzes and reduce weekly manual grading.
+Modules are being built one at a time; each one's status is in its own
+README.
 
-## Open items before building
+## Open items (resolved)
 
-- Confirm the textbook, and whether the methods sequence has a shared
-  one across STAT 3120 and STAT 3130.
-- Confirm how this course divides with STAT 3130 (Methods II), so that
-  the two do not overlap or leave a gap.
-- Decide the software. R is the default across my courses.
+- Textbook: *Mind On Statistics*, Utts and Heckard, 6th edition.
+  Confirmed from the colleague's section of the same course.
+- STAT 3120 / STAT 3130 (Methods II) divide: this module spine (CIs,
+  hypothesis testing, correlation/regression, categorical association)
+  matches the catalog description and does not reach into ANOVA,
+  nonparametric methods, or advanced regression diagnostics, so it
+  stays within STAT 3120's own scope.
+- Software: R/RStudio, confirmed as this course's own required
+  software (the colleague's section's syllabus states it directly),
+  consistent with my other courses.
