@@ -16,4 +16,4 @@ it to one proportion, two proportions, and one mean.
   with its datasets.
 - `AutoGraded_Assignment/`: Module 3 quiz.
 - `References/`
-- `Lab_Activity/`, `Practice_Questions/`, `Videos/`: not used this module.
+- `Lab_Activity/`, `Practice_Questions/`: not used this module.

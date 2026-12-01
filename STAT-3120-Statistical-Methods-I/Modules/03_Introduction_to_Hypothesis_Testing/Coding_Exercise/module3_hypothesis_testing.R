@@ -23,6 +23,8 @@ n_total <- 240
 p_null <- 0.08
 
 cat("CHEM 1211 fail rate, one-sided test against p0 = .08\n")
+# alternative = "greater" tests Ha: p > p_null (one-sided, matches the slide);
+# use "less" or "two.sided" for a different Ha
 print(prop.test(x = x_fails, n = n_total, p = p_null, alternative = "greater", correct = FALSE))
 
 # ---------------------------------------------------------------
@@ -50,8 +52,8 @@ print(prop.test(x = c(x1, x2), n = c(n1, n2), alternative = "two.sided", conf.le
 ## Example 4: DCCT dataset, proportion with BMI12 <= 25.0, by therapy group
 ## H0: p_STD - p_EXP = 0   Ha: p_STD - p_EXP != 0, alpha = .10
 
-dcct <- read_excel("DCCT.xlsx")
-dcct$bmi_cat <- ifelse(dcct$BMI12 <= 25.0, 1, ifelse(dcct$BMI12 > 25.0, 0, NA))
+dcct <- read_excel("DCCT.xlsx")  # swap this path for a different dataset
+dcct$bmi_cat <- ifelse(dcct$BMI12 <= 25.0, 1, ifelse(dcct$BMI12 > 25.0, 0, NA))  # 1 = at/under 25, 0 = over 25
 
 cat("BMI12 <= 25.0, summary\n")
 print(summary(dcct$BMI12))
@@ -71,15 +73,15 @@ print(prop.test(x = successes, n = totals, alternative = "two.sided", conf.level
 ## Example 1: SAT scores, aggregated data
 ## H0: mu = 1060   Ha: mu != 1060
 
-mu <- 1060
-xbar <- 1050
-s <- 177
-n <- 396
+mu <- 1060    # hypothesized (null) mean
+xbar <- 1050  # sample mean
+s <- 177      # sample standard deviation
+n <- 396      # sample size
 
 df <- n - 1
-ts <- (xbar - mu) / (s / sqrt(n))
-Pvalue2 <- 2 * (1 - pt(abs(ts), df))
-Pvalue1 <- 1 - pt(abs(ts), df)
+ts <- (xbar - mu) / (s / sqrt(n))     # t test statistic: (sample mean - null mean) / standard error
+Pvalue2 <- 2 * (1 - pt(abs(ts), df))  # two-tailed p-value (use for Ha: mu != mu0)
+Pvalue1 <- 1 - pt(abs(ts), df)        # one-tailed p-value (use for Ha: mu > mu0 or mu < mu0)
 
 cat("SAT score one-sample t-test (aggregated)\n")
 cat("t statistic =", ts, " df =", df, " 2-tailed p =", Pvalue2, " 1-tailed p =", Pvalue1, "\n")
@@ -87,8 +89,8 @@ cat("t statistic =", ts, " df =", df, " 2-tailed p =", Pvalue2, " 1-tailed p =",
 ## Example 2: UC Davis undergraduate GPA vs. the national average (3.1)
 ## H0: mu = 3.1   Ha: mu != 3.1, alpha = .05
 
-ucd <- read.csv("UCDavis2.csv")
-gpa <- na.omit(ucd$GPA)
+ucd <- read.csv("UCDavis2.csv")  # swap this path for a different dataset
+gpa <- na.omit(ucd$GPA)  # change the column name to test a different variable
 
 summary_stats <- data.frame(
   N = length(gpa),
@@ -109,6 +111,7 @@ print(ad.test(gpa))
 print(cvm.test(gpa))
 
 cat("UC Davis GPA vs. mu0 = 3.1\n")
+# mu = the hypothesized value to test against; alternative/conf.level as above
 print(t.test(gpa, mu = 3.10, alternative = "two.sided", conf.level = 0.95))
 
 # ---------------------------------------------------------------

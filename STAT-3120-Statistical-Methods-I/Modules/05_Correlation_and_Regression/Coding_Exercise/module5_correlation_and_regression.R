@@ -17,7 +17,7 @@ library(car)
 # CORRELATION
 # ---------------------------------------------------------------
 
-hsb2 <- read_excel("hsb2.xls")
+hsb2 <- read_excel("hsb2.xls")  # swap this path for a different dataset
 dcct <- read_excel("DCCT.xlsx")
 
 cat("Correlation between Math and Science\n")
@@ -40,7 +40,7 @@ print(cor(dcct[, c("BMI00", "SBP00", "DBP00")], use = "complete.obs", method = "
 # SIMPLE LINEAR REGRESSION: hsb2, math ~ science
 # ---------------------------------------------------------------
 
-model_slr <- lm(math ~ science, data = hsb2)
+model_slr <- lm(math ~ science, data = hsb2)  # DV ~ IV; swap variable names to fit a different SLR
 cat("SLR: math ~ science\n")
 print(summary(model_slr))
 
@@ -51,18 +51,18 @@ print(confint(model_slr, level = 0.95))
 # LINEAR REGRESSION WITH TWO PREDICTORS: math ~ science + write
 # ---------------------------------------------------------------
 
-model_two <- lm(math ~ science + write, data = hsb2)
+model_two <- lm(math ~ science + write, data = hsb2)  # DV ~ IV1 + IV2
 cat("Regression with two predictors: math ~ science + write\n")
 print(summary(model_two))
 
 cat("Variance inflation factors\n")
-print(vif(model_two))
+print(vif(model_two))  # VIF above 10 (some use 5) flags a multicollinearity problem
 
 # ---------------------------------------------------------------
 # CRIME DATASET
 # ---------------------------------------------------------------
 
-crime <- read_excel("crime.xlsx")
+crime <- read_excel("crime.xlsx")  # swap this path for a different dataset
 
 cat("Correlation: crime, poverty, pctmetro\n")
 print(cor(crime[, c("crime", "poverty", "pctmetro")], use = "complete.obs", method = "pearson"))
@@ -82,6 +82,8 @@ cat("Regression 3: crime ~ pctmetro\n")
 model_crime_pctmetro <- lm(crime ~ pctmetro, data = crime)
 print(summary(model_crime_pctmetro))
 
+# rstudent() gives studentized deleted residuals, used below to check
+# normality and (in the MLR section) to flag outliers
 stdres_SLR <- crime %>%
   mutate(predict = predict(model_crime_pctmetro), resids = rstudent(model_crime_pctmetro))
 
@@ -113,7 +115,7 @@ print(summary(model_mlr))
 cat("95% CI for MLR coefficients\n")
 print(confint(model_mlr, level = 0.95))
 
-model_mlr_standardized <- lm(scale(crime) ~ scale(pctmetro) + scale(poverty), data = crime)
+model_mlr_standardized <- lm(scale(crime) ~ scale(pctmetro) + scale(poverty), data = crime)  # scale() standardizes each variable so coefficients are comparable across predictors
 cat("Standardized MLR coefficients\n")
 print(summary(model_mlr_standardized))
 
@@ -123,7 +125,7 @@ print(vif(model_mlr))
 stdres <- crime %>%
   mutate(predict = predict(model_mlr), resids = rstudent(model_mlr))
 
-cat("Outliers: |studentized residual| >= 3\n")
+cat("Outliers: |studentized residual| >= 3\n")  # the usual outlier cutoff; change the 3 below to try a different threshold
 outliers <- stdres %>% filter(abs(resids) >= 3) %>% select(sid, crime, pctmetro, poverty, resids)
 print(outliers)
 
@@ -159,6 +161,8 @@ mlr_bf <- lm(BODYFAT ~ ABDOMEN + above38, data = bodyfat)
 print(summary(mlr_bf))
 
 cat("Test of H0: above38 coefficient = 0\n")
+# tests whether this one coefficient is significantly different from 0;
+# edit the string to test a different coefficient or a different value
 print(linearHypothesis(mlr_bf, c("above38 = 0")))
 
 cat("MLR: BODYFAT ~ ABDOMEN + above38 + factor(EDUCATION)\n")
@@ -169,6 +173,7 @@ print(summary(mlr_bf_edu))
 # MLR WITH A CATEGORICAL PREDICTOR (3+ LEVELS, DUMMY CODING): hsb2 prog
 # ---------------------------------------------------------------
 
+# prog has 3 levels, so it takes 2 dummy variables (prog == 1 is the reference level)
 hsb2$dummy1 <- ifelse(hsb2$prog == 2, 1, 0)
 hsb2$dummy2 <- ifelse(hsb2$prog == 3, 1, 0)
 cat("First rows: id, prog, dummy1, dummy2\n")
@@ -184,7 +189,7 @@ print(summary(mlr_dummy))
 # DV: pH. IVs: fixed_acidity, density, alcohol, citric_acid, sulphates,
 # residual_sugar, chlorides, free_sulfur_dioxide. alpha = .05.
 
-red <- read.csv("red.csv")
+red <- read.csv("red.csv")  # swap this path for a different dataset
 
 cat("Descriptive statistics: red wine variables\n")
 print(summary(red[, c("pH", "fixed_acidity", "volatile_acidity", "citric_acid",
@@ -208,9 +213,9 @@ print(vif(model_red))
 stdres_red <- red %>%
   mutate(predict = predict(model_red), resids = rstudent(model_red))
 
-cat("Outliers: |studentized residual| >= 3\n")
+cat("Outliers: |studentized residual| >= 3\n")  # the usual cutoff
 print(nrow(stdres_red %>% filter(abs(resids) >= 3)))
-cat("Outliers: |studentized residual| >= 5\n")
+cat("Outliers: |studentized residual| >= 5\n")  # a stricter cutoff, used below to decide what to remove and rerun
 print(stdres_red %>% filter(abs(resids) >= 5) %>% select(id, pH, resids))
 
 cat("Normality of residuals (red wine MLR)\n")

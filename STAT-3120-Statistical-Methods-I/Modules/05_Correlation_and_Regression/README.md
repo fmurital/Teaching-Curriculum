@@ -18,4 +18,4 @@ regression model (2 levels, and 3+ levels with dummy coding).
 - `Practice_Questions/`: an extra, optional homework from the original
   course materials (hsb2 dataset) - not required, not graded.
 - `References/`
-- `Lab_Activity/`, `Videos/`: not used this module.
+- `Lab_Activity/`: not used this module.

@@ -18,4 +18,4 @@ two proportions.
   SAS, with an alternate dataset example, for students who prefer SAS.
 - `AutoGraded_Assignment/`: Module 1 quiz.
 - `References/`
-- `Lab_Activity/`, `Practice_Questions/`, `Videos/`: not used this module.
+- `Lab_Activity/`, `Practice_Questions/`: not used this module.

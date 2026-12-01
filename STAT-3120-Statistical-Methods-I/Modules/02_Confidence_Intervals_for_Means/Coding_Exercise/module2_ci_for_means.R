@@ -53,7 +53,7 @@ dcct <- read_excel("DCCT.xlsx")
 cat("98% CI for Diastolic Blood Pressure, n = 1130\n")
 print(t.test(dcct$DBP00, conf.level = 0.98))
 
-set.seed(3120)
+set.seed(3120)  # fixed seed so slice_sample() draws the same rows every run; change n below for a different sample size
 dcctSRS22 <- dcct %>% slice_sample(n = 22)
 cat("98% CI for Diastolic Blood Pressure, n = 22\n")
 print(t.test(dcctSRS22$DBP00, conf.level = 0.98))
@@ -127,13 +127,13 @@ cat("BMI08 Shapiro-Wilk normality test by group\n")
 print(by(data = dcct_sorted$BMI08, INDICES = dcct_sorted$GROUP, FUN = function(x) shapiro.test(x)))
 
 cat("Equality of variance test, BMI08 by group\n")
-print(var.test(BMI08 ~ GROUP, data = dcct_sorted))
+print(var.test(BMI08 ~ GROUP, data = dcct_sorted))  # decides which t.test below to trust
 
 cat("95% CI for the difference in mean BMI08, unequal variance (Satterthwaite)\n")
-print(t.test(BMI08 ~ GROUP, data = dcct_sorted, conf.level = 0.95, var.equal = FALSE))
+print(t.test(BMI08 ~ GROUP, data = dcct_sorted, conf.level = 0.95, var.equal = FALSE))  # use if var.test rejects equal variances
 
 cat("95% CI for the difference in mean BMI08, pooled variance\n")
-print(t.test(BMI08 ~ GROUP, data = dcct_sorted, conf.level = 0.95, var.equal = TRUE))
+print(t.test(BMI08 ~ GROUP, data = dcct_sorted, conf.level = 0.95, var.equal = TRUE))  # use if var.test does not reject
 
 # ---------------------------------------------------------------
 # IN-CLASS ACTIVITY SOLUTIONS

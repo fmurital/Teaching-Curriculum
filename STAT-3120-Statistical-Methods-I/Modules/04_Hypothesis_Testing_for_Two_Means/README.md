@@ -14,4 +14,4 @@ equality-of-variance decision between pooled and Satterthwaite tests.
   with its datasets.
 - `AutoGraded_Assignment/`: Module 4 quiz.
 - `References/`
-- `Lab_Activity/`, `Practice_Questions/`, `Videos/`: not used this module.
+- `Lab_Activity/`, `Practice_Questions/`: not used this module.

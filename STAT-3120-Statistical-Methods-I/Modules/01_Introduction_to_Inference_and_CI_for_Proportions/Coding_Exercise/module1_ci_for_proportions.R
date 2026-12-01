@@ -22,6 +22,8 @@ drink <- data.frame(
   n = 500
 )
 
+# CV * SE is the margin of error; SE = sqrt(p_hat*(1-p_hat)/n).
+# Swap CV for a different confidence level (1.645 = 90%, 2.576 = 99%).
 drink1 <- transform(
   drink,
   CI95_LB = p_hat - (CV * sqrt((p_hat * (1 - p_hat)) / n)),
@@ -33,15 +35,17 @@ print(drink1)
 ## R Example 2: CI for a proportion using the hsb2 dataset
 ## Claim: 50% of students score 60+ on their math midterm (out of 80)
 
-hsb2 <- read_excel("hsb2.xls")
+hsb2 <- read_excel("hsb2.xls")  # swap this path for a different dataset
 summary(hsb2)
 
-hsb2$mathscore <- ifelse(hsb2$math >= 60, 1, 0)
+hsb2$mathscore <- ifelse(hsb2$math >= 60, 1, 0)  # 1 = success (score >= 60), 0 = failure
 
 successes <- sum(hsb2$mathscore == 1)
 n <- nrow(hsb2)
 
 cat("Math Scores 60 or Greater: 95% CI\n")
+# exact (Clopper-Pearson) CI for one proportion; p = the claimed/null
+# proportion to test against, conf.level = the confidence level
 binom.test(x = successes, n = n, p = 0.5, conf.level = 0.95)
 
 # ---------------------------------------------------------------
@@ -56,10 +60,10 @@ wrinkles <- data.frame(
 )
 
 wrinkles1 <- within(wrinkles, {
-  diff <- p1 - p2
+  diff <- p1 - p2            # point estimate of the difference
   p1SE <- sqrt((p1 * (1 - p1)) / n1)
   p2SE <- sqrt((p2 * (1 - p2)) / n2)
-  SED <- sqrt((p1SE ^ 2) + (p2SE ^ 2))
+  SED <- sqrt((p1SE ^ 2) + (p2SE ^ 2))  # standard error of the difference
 
   CI95_LB <- diff - (CV * SED)
   CI95_UB <- diff + (CV * SED)
@@ -71,14 +75,16 @@ print(wrinkles1)
 ## Diabetic vs. non-diabetic individuals: proportion with high cholesterol
 ## (diabetes.csv; "diabetic" = Diabetes_012 > 0, pre-diabetes or diabetes)
 
-diabetes <- read.csv("diabetes.csv")
-diabetes$diabetic <- ifelse(diabetes$Diabetes_012 > 0, 1, 0)
+diabetes <- read.csv("diabetes.csv")  # swap this path for a different dataset
+diabetes$diabetic <- ifelse(diabetes$Diabetes_012 > 0, 1, 0)  # 1 = pre-diabetic or diabetic, 0 = not
 
 contingency_table <- table(diabetes$diabetic, diabetes$HighChol)
 print(contingency_table)
 
 successes <- contingency_table[, 2]
 totals <- rowSums(contingency_table)
+# correct = FALSE matches the no-continuity-correction formula from the
+# slides; conf.level is the only thing that changes across the 3 calls below
 prop.test(x = successes, n = totals, conf.level = 0.99, correct = FALSE)
 prop.test(x = successes, n = totals, conf.level = 0.95, correct = FALSE)
 prop.test(x = successes, n = totals, conf.level = 0.90, correct = FALSE)
@@ -93,7 +99,7 @@ prop.test(x = successes, n = totals, conf.level = 0.90, correct = FALSE)
 p_hat <- 2485 / 3500
 n <- 3500
 for (cl in c(0.90, 0.95, 0.99)) {
-  cv <- qnorm(1 - (1 - cl) / 2)
+  cv <- qnorm(1 - (1 - cl) / 2)  # two-sided critical value for this confidence level
   se <- sqrt(p_hat * (1 - p_hat) / n)
   cat(sprintf(
     "Campus climate CL=%.2f: (%.4f, %.4f)\n",

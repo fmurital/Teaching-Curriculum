@@ -17,13 +17,13 @@ library(nortest)
 ## Example: tutoring program, exam scores before/after, n = 226
 ## H0: mu_diff = 0   Ha: mu_diff != 0, alpha = .05
 
-exam <- read.csv("Exam.csv")
+exam <- read.csv("Exam.csv")  # swap this path for a different dataset
 
 cat("Exam 1 / Exam 2 summary\n")
 print(summary(exam[, c("exam1", "exam2")]))
 cat("Exam 1 sd:", sd(exam$exam1, na.rm = TRUE), " Exam 2 sd:", sd(exam$exam2, na.rm = TRUE), "\n")
 
-exam$examdiff <- exam$exam2 - exam$exam1
+exam$examdiff <- exam$exam2 - exam$exam1  # paired difference; the normality checks below run on this
 
 cat("Exam score differences: normality checks\n")
 print(shapiro.test(exam$examdiff))
@@ -35,6 +35,7 @@ cat("Outliers:\n")
 print(boxplot.stats(exam$examdiff)$out)
 
 cat("Paired t-test, Exam 2 vs. Exam 1\n")
+# paired = TRUE because exam1/exam2 are the same 226 students twice
 print(t.test(x = exam$exam2, y = exam$exam1, paired = TRUE, alternative = "two.sided", conf.level = 0.95))
 
 # ---------------------------------------------------------------
@@ -45,7 +46,7 @@ print(t.test(x = exam$exam2, y = exam$exam1, paired = TRUE, alternative = "two.s
 ## rate (posthr), n = 106
 ## H0: mu_exercise - mu_control = 0   Ha: mu_exercise - mu_control != 0
 
-stest <- read.csv("stresstest.csv")
+stest <- read.csv("stresstest.csv")  # swap this path for a different dataset
 
 cat("Post-intervention heart rate, summary by group\n")
 print(aggregate(posthr ~ exercise, data = stest, FUN = function(x) c(
@@ -72,13 +73,13 @@ cat("Outliers, control group:\n")
 print(boxplot.stats(control_group$posthr)$out)
 
 cat("Equality of variance, posthr by group\n")
-print(var.test(posthr ~ exercise, data = stest))
+print(var.test(posthr ~ exercise, data = stest))  # decides which t.test below to trust
 
 cat("Pooled t-test (equal variances), one-sided: exercise < control\n")
-print(t.test(posthr ~ exercise, data = stest, var.equal = TRUE, alternative = "greater", conf.level = 0.95))
+print(t.test(posthr ~ exercise, data = stest, var.equal = TRUE, alternative = "greater", conf.level = 0.95))  # use if var.test does not reject equal variances
 
 cat("Satterthwaite t-test (unequal variances), one-sided: exercise < control\n")
-print(t.test(posthr ~ exercise, data = stest, var.equal = FALSE, alternative = "greater", conf.level = 0.95))
+print(t.test(posthr ~ exercise, data = stest, var.equal = FALSE, alternative = "greater", conf.level = 0.95))  # use if var.test rejects equal variances
 
 # ---------------------------------------------------------------
 # IN-CLASS ACTIVITY SOLUTIONS
@@ -97,13 +98,14 @@ print(boxplot.stats(hr_diff)$out)
 
 cat("Mean pre/post heart rate:", mean(stest$prehr, na.rm = TRUE), "/", mean(stest$posthr, na.rm = TRUE), "\n")
 cat("Paired t-test, post vs. pre heart rate, full sample\n")
+# paired = TRUE because prehr/posthr are the same people before and after
 print(t.test(x = stest$posthr, y = stest$prehr, paired = TRUE, alternative = "two.sided", conf.level = 0.95))
 
 ## Activity 2: independent samples, hsb2 math score by school type
 ## (schtyp: 1 = public, 2 = private), n = 200
 ## H0: mu_public - mu_private = 0   Ha: mu_public - mu_private != 0, alpha = .05
 
-hsb2 <- read_excel("hsb2.xls")
+hsb2 <- read_excel("hsb2.xls")  # swap this path for a different dataset
 
 cat("hsb2 math score, summary by school type\n")
 print(by(hsb2$math, hsb2$schtyp, summary))

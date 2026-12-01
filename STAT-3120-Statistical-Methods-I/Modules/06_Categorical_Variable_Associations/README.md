@@ -17,6 +17,4 @@ relative risk and odds ratio for a 2x2 table.
   with its datasets, and supplementary SAS code.
 - `AutoGraded_Assignment/`: Module 6 quiz.
 - `References/`
-- `Videos/`: real lecture videos exist for this module but live
-  outside GitHub (see the private repo's note in this same folder).
 - `Lab_Activity/`, `Practice_Questions/`: not used this module.

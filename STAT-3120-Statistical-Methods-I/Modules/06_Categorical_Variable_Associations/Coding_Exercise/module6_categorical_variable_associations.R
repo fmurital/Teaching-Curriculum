@@ -34,7 +34,7 @@ EyeColor <- data.frame(
             46,21,44,40,6, 50,31,37,23, 56,42,53,54,13)
 )
 
-eye_table <- xtabs(Count ~ Hair + Eyes, data = EyeColor)
+eye_table <- xtabs(Count ~ Hair + Eyes, data = EyeColor)  # builds the contingency table from the raw counts above
 eye_chisq <- chisq.test(eye_table)
 
 cat("Chi-square test of independence: Hair color by Eye color\n")
@@ -50,7 +50,7 @@ print((eye_chisq$observed - eye_chisq$expected)^2 / eye_chisq$expected)
 # CHI-SQUARE TEST OF INDEPENDENCE: student2 dataset
 # ---------------------------------------------------------------
 
-student2 <- read_excel("student2.xlsx")
+student2 <- read_excel("student2.xlsx")  # swap this path for a different dataset
 
 cat("Chi-square test: Gender by StatsMajor\n")
 gender_statsmajor <- table(student2$gender, student2$StatsMajor)
@@ -87,6 +87,8 @@ favecolors <- data.frame(
 )
 
 cat("Chi-square goodness-of-fit: favorite color, equal proportions (.10 each)\n")
+# p = the hypothesized proportion for each category, in the same order as
+# the counts; it must have one value per category and sum to 1
 print(chisq.test(x = favecolors$count, p = rep(0.1, 10)))
 
 # ---------------------------------------------------------------
@@ -103,6 +105,7 @@ cat("Chi-square goodness-of-fit: equal proportions (.25 each)\n")
 print(chisq.test(x = year_counts, p = c(.25, .25, .25, .25)))
 
 cat("Chi-square goodness-of-fit: unequal hypothesized proportions (.25/.35/.10/.30)\n")
+# change the p= values above and here to test a different hypothesized split
 print(chisq.test(x = year_counts, p = c(.25, .35, .10, .30)))
 
 # ---------------------------------------------------------------
@@ -123,6 +126,9 @@ divorce_table <- xtabs(Count ~ Group + Separated, data = divorce)
 cat("Divorce example: 2x2 table\n")
 print(divorce_table)
 cat("Relative risk and odds ratio\n")
+# outcome = "as.columns" means the outcome (exposed/not) is the column variable
+# in the table above; change conf.level for a different confidence level,
+# and units if you want risk expressed per some other population size than 1
 print(epi.2by2(divorce_table, method = "cohort.count", outcome = "as.columns", conf.level = 0.95, units = 1))
 
 ## Breast cancer example: age at first child and breast cancer risk
@@ -155,8 +161,8 @@ print(epi.2by2(allergy_table, method = "cohort.count", outcome = "as.columns", c
 
 ## Supplementary example: smoking by sex (UCDavis2 survey data)
 
-ucdavis2 <- read.csv("UCDavis2.csv")
-ucdavis2 <- ucdavis2[ucdavis2$Smoke %in% c("Yes", "No"), ]
+ucdavis2 <- read.csv("UCDavis2.csv")  # swap this path for a different dataset
+ucdavis2 <- ucdavis2[ucdavis2$Smoke %in% c("Yes", "No"), ]  # drops a blank Smoke value that would otherwise make a 2x3 table instead of 2x2
 sex_smoke <- table(ucdavis2$Sex, ucdavis2$Smoke)
 
 cat("Smoking by sex (UCDavis2): 2x2 table\n")
@@ -191,13 +197,13 @@ print(stroke_table)
 ## Manual risk, RR, odds, and OR calculations (matching the worksheet's
 ## step-by-step questions)
 
-risk_smoker <- 60 / (60 + 40)
-risk_nonsmoker <- 22 / (22 + 78)
-RR <- risk_smoker / risk_nonsmoker
+risk_smoker <- 60 / (60 + 40)        # P(stroke | smoker) = stroke cases / all smokers
+risk_nonsmoker <- 22 / (22 + 78)     # P(stroke | non-smoker)
+RR <- risk_smoker / risk_nonsmoker   # relative risk = ratio of the two risks
 
-odds_smoker <- 60 / 40
-odds_nonsmoker <- 22 / 78
-OR <- odds_smoker / odds_nonsmoker
+odds_smoker <- 60 / 40               # odds = stroke cases / non-stroke cases, smokers
+odds_nonsmoker <- 22 / 78            # odds, non-smokers
+OR <- odds_smoker / odds_nonsmoker   # odds ratio = ratio of the two odds
 
 cat("Risk of stroke among smokers:", risk_smoker, "\n")
 cat("Risk of stroke among non-smokers:", risk_nonsmoker, "\n")
