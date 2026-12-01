@@ -72,12 +72,12 @@ Grades are calculated from a combination of homework, auto-graded
 quizzes, in-class activities, a midterm exam, and a final project with
 presentation.
 
-Compared to a typical offering of this course, the weekly in-class
-activities are graded for completion rather than individually scored
-for correctness, and each module's quiz is auto-graded in D2L rather
-than hand-graded. This keeps every topic, learning outcome, and major
-deliverable in place while reducing the number of items that require
-manual grading each week.
+Compared to a typical offering of this course, homework and module
+quizzes are auto-graded in D2L, and in-class activities are graded for
+completion rather than individually scored for correctness. This keeps
+every topic, learning outcome, and major deliverable in place while
+leaving only the midterm exam and the final project and presentation
+for me to grade by hand.
 
 ## Evaluation and Grading Information
 
@@ -111,10 +111,12 @@ final assessment, consistent with the grading table above.
 
 Four homework assignments, each tied to a module block (confidence
 intervals, hypothesis testing, regression, categorical association).
-Each has a large auto-checked computational component (R output
-compared against an answer key) and a smaller written-interpretation
-component, so that most of the grading is mechanical rather than
-judgment calls on every line.
+Students run the assignment's R script on their own assigned dataset,
+then answer a set of multiple-choice and numeric-entry questions in
+D2L about what their own output shows (which interval contains the
+claimed value, which test rejects the null, which variable has the
+strongest correlation, and so on). Auto-graded in D2L, with no manual
+grading.
 
 ### Module Quizzes (15%)
 

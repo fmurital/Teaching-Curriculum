@@ -34,25 +34,9 @@ emphasis on statistical coding software and real-world datasets.
 
 ## Status
 
-Module spine, syllabus, and schedule are set. Built from a current
-STAT 3120 section's full Fall 2026 course materials (same course
-number, different section/instructor, shared by a colleague), reused
-where the content is accurate and well-developed, adapted into my own
-admin materials, R-only (dropping the SAS-based alternative versions of
-the same lessons, consistent with my other courses), and restructured
-to auto-grade the module quizzes and reduce weekly manual grading.
-Modules are being built one at a time; each one's status is in its own
-README.
-
-## Open items (resolved)
-
-- Textbook: *Mind On Statistics*, Utts and Heckard, 6th edition.
-  Confirmed from the colleague's section of the same course.
-- STAT 3120 / STAT 3130 (Methods II) divide: this module spine (CIs,
-  hypothesis testing, correlation/regression, categorical association)
-  matches the catalog description and does not reach into ANOVA,
-  nonparametric methods, or advanced regression diagnostics, so it
-  stays within STAT 3120's own scope.
-- Software: R/RStudio, confirmed as this course's own required
-  software (the colleague's section's syllabus states it directly),
-  consistent with my other courses.
+Built module by module from a current STAT 3120 section's materials,
+shared by a colleague who has taught this course. The content stays
+as it was built, with R added alongside SAS where the original used
+SAS. Homework and quizzes are auto-graded in D2L; only the midterm and
+final project are graded by hand. Each module's own README shows
+where it stands.
