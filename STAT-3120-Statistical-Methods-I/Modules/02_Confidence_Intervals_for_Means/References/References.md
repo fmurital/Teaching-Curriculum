@@ -1,7 +1,7 @@
 # Module 2 References
 
 - Utts, J., & Heckard, R. (2023). *Mind On Statistics* (6th ed.). Chapter 11.
-- Lecture slides adapted from Dr. Lauren Matheny.
+- Lecture slides: see `Curriculum_Resources/References` for attribution.
 - `DCCT.xlsx`: Diabetes Control and Complications Trial (DCCT) data,
   a standard teaching dataset comparing intensive and standard therapy
   for Type I diabetes.

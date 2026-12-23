@@ -17,7 +17,7 @@ library(car)
 # CORRELATION
 # ---------------------------------------------------------------
 
-hsb2 <- read_excel("hsb2.xls")  # swap this path for a different dataset
+hsb2 <- read_excel("hsb2.xls")
 dcct <- read_excel("DCCT.xlsx")
 
 cat("Correlation between Math and Science\n")
@@ -40,7 +40,7 @@ print(cor(dcct[, c("BMI00", "SBP00", "DBP00")], use = "complete.obs", method = "
 # SIMPLE LINEAR REGRESSION: hsb2, math ~ science
 # ---------------------------------------------------------------
 
-model_slr <- lm(math ~ science, data = hsb2)  # DV ~ IV; swap variable names to fit a different SLR
+model_slr <- lm(math ~ science, data = hsb2)  # DV ~ IV
 cat("SLR: math ~ science\n")
 print(summary(model_slr))
 
@@ -62,7 +62,7 @@ print(vif(model_two))  # VIF above 10 (some use 5) flags a multicollinearity pro
 # CRIME DATASET
 # ---------------------------------------------------------------
 
-crime <- read_excel("crime.xlsx")  # swap this path for a different dataset
+crime <- read_excel("crime.xlsx")
 
 cat("Correlation: crime, poverty, pctmetro\n")
 print(cor(crime[, c("crime", "poverty", "pctmetro")], use = "complete.obs", method = "pearson"))
@@ -125,7 +125,7 @@ print(vif(model_mlr))
 stdres <- crime %>%
   mutate(predict = predict(model_mlr), resids = rstudent(model_mlr))
 
-cat("Outliers: |studentized residual| >= 3\n")  # the usual outlier cutoff; change the 3 below to try a different threshold
+cat("Outliers: |studentized residual| >= 3\n")
 outliers <- stdres %>% filter(abs(resids) >= 3) %>% select(sid, crime, pctmetro, poverty, resids)
 print(outliers)
 
@@ -161,8 +161,7 @@ mlr_bf <- lm(BODYFAT ~ ABDOMEN + above38, data = bodyfat)
 print(summary(mlr_bf))
 
 cat("Test of H0: above38 coefficient = 0\n")
-# tests whether this one coefficient is significantly different from 0;
-# edit the string to test a different coefficient or a different value
+# tests whether this one coefficient is significantly different from 0
 print(linearHypothesis(mlr_bf, c("above38 = 0")))
 
 cat("MLR: BODYFAT ~ ABDOMEN + above38 + factor(EDUCATION)\n")
@@ -189,7 +188,7 @@ print(summary(mlr_dummy))
 # DV: pH. IVs: fixed_acidity, density, alcohol, citric_acid, sulphates,
 # residual_sugar, chlorides, free_sulfur_dioxide. alpha = .05.
 
-red <- read.csv("red.csv")  # swap this path for a different dataset
+red <- read.csv("red.csv")
 
 cat("Descriptive statistics: red wine variables\n")
 print(summary(red[, c("pH", "fixed_acidity", "volatile_acidity", "citric_acid",

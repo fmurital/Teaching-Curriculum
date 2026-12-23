@@ -22,8 +22,7 @@ drink <- data.frame(
   n = 500
 )
 
-# CV * SE is the margin of error; SE = sqrt(p_hat*(1-p_hat)/n).
-# Swap CV for a different confidence level (1.645 = 90%, 2.576 = 99%).
+# CV * SE is the margin of error; SE = sqrt(p_hat*(1-p_hat)/n). CV = 1.645 for 90%, 2.576 for 99%.
 drink1 <- transform(
   drink,
   CI95_LB = p_hat - (CV * sqrt((p_hat * (1 - p_hat)) / n)),
@@ -35,7 +34,7 @@ print(drink1)
 ## R Example 2: CI for a proportion using the hsb2 dataset
 ## Claim: 50% of students score 60+ on their math midterm (out of 80)
 
-hsb2 <- read_excel("hsb2.xls")  # swap this path for a different dataset
+hsb2 <- read_excel("hsb2.xls")
 summary(hsb2)
 
 hsb2$mathscore <- ifelse(hsb2$math >= 60, 1, 0)  # 1 = success (score >= 60), 0 = failure
@@ -75,7 +74,7 @@ print(wrinkles1)
 ## Diabetic vs. non-diabetic individuals: proportion with high cholesterol
 ## (diabetes.csv; "diabetic" = Diabetes_012 > 0, pre-diabetes or diabetes)
 
-diabetes <- read.csv("diabetes.csv")  # swap this path for a different dataset
+diabetes <- read.csv("diabetes.csv")
 diabetes$diabetic <- ifelse(diabetes$Diabetes_012 > 0, 1, 0)  # 1 = pre-diabetic or diabetic, 0 = not
 
 contingency_table <- table(diabetes$diabetic, diabetes$HighChol)

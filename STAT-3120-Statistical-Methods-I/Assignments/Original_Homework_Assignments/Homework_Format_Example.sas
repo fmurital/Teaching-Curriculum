@@ -36,15 +36,10 @@ table CHOL08_cat*group / pdiff;
 RUN;
 
 /* ANSWER 10.100a */
-/* 95%CI (.0138, 0.1468)
+/* [Write your 95% CI here, e.g. (lower bound, upper bound)] */
 
 /* ANSWER 10.100b */
 /* Interpretation:
-/*     We are 95% confident that the true difference in the proportion of patients    */
-/*     with cholesterol levels greater than 200 in the intensive and standard therapy */
-/*     cohorts at two years follow-up is between 0.0138 and 0.1468 based on a sample */
-/*     of n=1130.  
+/*     [Write a full interpretation sentence here: confidence level, what is being
+/*     compared, the CI bounds, and the sample size.] */
 
-
-
- 

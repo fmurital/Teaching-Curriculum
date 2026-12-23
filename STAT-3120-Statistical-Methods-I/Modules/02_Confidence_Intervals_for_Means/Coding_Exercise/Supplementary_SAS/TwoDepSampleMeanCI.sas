@@ -42,13 +42,8 @@ RUN;
                                                                  
 
 
-/*   ANSWER 1:  I am 99% confident that the true mean difference in diastolic blood pressure at baseline        */
-/*              and at 3 years for patients with Type I diabetes is between -1.09 and 0.39 in a sample of 1120. */
-/*              This difference is not significant.                                                             */
-/*              For the Standard Therapy Group (STD) there is no significant difference in baseline and 3       */
-/*              years for diastolic blood pressure (99%CI: -1.12, 0.95], t(565) = -0.21, p = 0.836).            */
-/*              For the Intensive Therapy Group (EXP) there is no significant difference in baseline and 3      */
-/*              years for diastolic blood pressure (99%CI: -1.68, 0.44, t(553) = -1.51, p = 0.131).            */
+/*   [Write a full interpretation here: confidence level, what is being compared, CI bounds, sample size,    */
+/*   and whether the difference is significant. Do this for the overall sample and for each cohort.]           */
 
 /******************************* EXAMPLE 2a ************************************/
 /*  EXAMPLE 2a: Construct a Confidence Interval for Paired Differences and Check Normality                      */
@@ -109,19 +104,9 @@ RUN;
 title;
 
 
-/*   ANSWER 2b: These interpretations mean the EXACT same thing. Just different ways to state it.       */
-/* 1. Confidence Interval Interpretation:                                                               */
-/*         We are 95% confident that the true mean difference in cholesterol values at baseline and 3   */
-/*         years for the Standard Therapy Group (STD) is between 3.47 and 8.12 in a sample of 566,      */
-/*         which represents a significantly higher cholesterol level at 3 years as compared to baseline.*/
-/*         We are 95% confident that the true mean difference in cholesterol values at baseline and 3   */
-/*         years for Intensive Therapy Group (EXP) is between -.78 and 4.01 which represents no         */
-/*         significant difference in cholesterol level.                                                 */
-/* 2. Hypothesis Interpretation:                                                                        */
-/*         For the Standard Therapy Group (STD) there is a significant difference in baseline and 3     */
-/*         years for cholesterol (95%CI: 3.47, 8.12, t(565) = 4.90, p < 0.001).                      */
-/*         For the Intensive Therapy Group (EXP) there is no significant difference in baseline and 3   */
-/*         years for cholesterol (95%CI: -.78, 4.01, t(554) = 1.33, p = 0.186).                      */
+/*   A confidence interval interpretation and a hypothesis-test interpretation of the same result     */
+/*   should lead to the exact same conclusion, just stated two different ways. Write both for each      */
+/*   cohort (Standard and Intensive) and check that they agree.                                         */
 
 
 

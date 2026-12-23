@@ -2,7 +2,7 @@
 
 - Utts, J., & Heckard, R. (2023). *Mind On Statistics* (6th ed.).
   Chapters 3 and 14.
-- Lecture slides adapted from Dr. Lauren Matheny.
+- Lecture slides: see `Curriculum_Resources/References` for attribution.
 - `hsb2.xls`: UCLA IDRE "High School and Beyond" dataset (see Module 1
   references).
 - `DCCT.xlsx`: Diabetes Control and Complications Trial data (see

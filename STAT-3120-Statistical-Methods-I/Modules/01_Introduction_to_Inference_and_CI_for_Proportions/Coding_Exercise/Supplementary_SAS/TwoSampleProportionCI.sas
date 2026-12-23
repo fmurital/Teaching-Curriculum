@@ -69,35 +69,13 @@ PROC FREQ data=diabetes_2prop;
 RUN;
 
 
-/* 68.52% - 88.41% = -19.89%  ---> where the absolute value is 19.89%
-/* This is the % of individuals in the the non diabetes group that are overweight
-   minus the % of individuals in the diabetes group that are overweight
+/* From the PROC FREQ output's 'Risk Estimates' table, find the row labeled 'Difference'.             */
+/* Remember, it is important to state WHERE the difference lies: which group has the higher percent,   */
+/* and where do you find that in the contingency table?                                                 */
 
-OR
-
-  31.48% - 11.58% = 19.89%
-/* This is the % of individuals in the the non diabetes group that are normal weight
-   minus the % of individuals in the diabetes group that are normal weight
-
-/* Since these are proportions, we arrive at the same conclusion 
-   with the same absolute %, regardless of which group we put first.
-   
-/* This 19.89% is refected in the 'Risk Estimates' table output in the row labeled 'Difference'.
-   Depending on which column (1 vs 2) you may see .1989 or -.1989. This is interpreted 
-   as the absolute difference in the proportion/percent of individuals in the diabetes group
-   that are overweight compared to the non diabetes group that are overweight.
-
-/* Remember, it is important to state WHERE the difference lies. Which group has the higher percent?
-   Where do we find this information? --> The contingency table. Here it is the diabetes group with 88.41%.
-
-/* You could also interpret this as the non diabetes group having a significantly lower percentage of people
-   who are overweight. It really depends on how you want to 'tell your story' with the data. */
-    
-
-/* Interpretation: 
-/*     We are 99% confident that the true difference in the proportion of diabetic        */
-/*     individuals who are overweight (BMI > 24.9) compared to non diabetic individuals   */
-/*     that are overweight is between 0.1938 and 0.0.2039 based on a sample of n=249049;  */ 
+/* Interpretation:                                                                                      */
+/*     [Write a full 99% CI interpretation here: which two groups are being compared, the CI bounds,    */
+/*     and the sample size.]                                                                             */
 
 
 

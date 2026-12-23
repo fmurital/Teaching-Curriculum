@@ -2,7 +2,7 @@
 
 - Utts, J., & Heckard, R. (2023). *Mind On Statistics* (6th ed.).
   Chapters 4 and 15.
-- Lecture slides adapted from Dr. Lauren Matheny.
+- Lecture slides: see `Curriculum_Resources/References` for attribution.
 - `student2.xlsx`: a teaching dataset of students' class year, gender,
   course failure, and whether they are a statistics major.
 - `StudentStore.xlsx`: a teaching dataset of student-store customers'

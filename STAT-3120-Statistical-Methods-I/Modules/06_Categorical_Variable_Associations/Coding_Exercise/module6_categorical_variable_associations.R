@@ -50,7 +50,7 @@ print((eye_chisq$observed - eye_chisq$expected)^2 / eye_chisq$expected)
 # CHI-SQUARE TEST OF INDEPENDENCE: student2 dataset
 # ---------------------------------------------------------------
 
-student2 <- read_excel("student2.xlsx")  # swap this path for a different dataset
+student2 <- read_excel("student2.xlsx")
 
 cat("Chi-square test: Gender by StatsMajor\n")
 gender_statsmajor <- table(student2$gender, student2$StatsMajor)
@@ -105,7 +105,6 @@ cat("Chi-square goodness-of-fit: equal proportions (.25 each)\n")
 print(chisq.test(x = year_counts, p = c(.25, .25, .25, .25)))
 
 cat("Chi-square goodness-of-fit: unequal hypothesized proportions (.25/.35/.10/.30)\n")
-# change the p= values above and here to test a different hypothesized split
 print(chisq.test(x = year_counts, p = c(.25, .35, .10, .30)))
 
 # ---------------------------------------------------------------
@@ -126,9 +125,7 @@ divorce_table <- xtabs(Count ~ Group + Separated, data = divorce)
 cat("Divorce example: 2x2 table\n")
 print(divorce_table)
 cat("Relative risk and odds ratio\n")
-# outcome = "as.columns" means the outcome (exposed/not) is the column variable
-# in the table above; change conf.level for a different confidence level,
-# and units if you want risk expressed per some other population size than 1
+# outcome = "as.columns" means the outcome (exposed/not) is the column variable in the table above
 print(epi.2by2(divorce_table, method = "cohort.count", outcome = "as.columns", conf.level = 0.95, units = 1))
 
 ## Breast cancer example: age at first child and breast cancer risk
@@ -161,7 +158,7 @@ print(epi.2by2(allergy_table, method = "cohort.count", outcome = "as.columns", c
 
 ## Supplementary example: smoking by sex (UCDavis2 survey data)
 
-ucdavis2 <- read.csv("UCDavis2.csv")  # swap this path for a different dataset
+ucdavis2 <- read.csv("UCDavis2.csv")
 ucdavis2 <- ucdavis2[ucdavis2$Smoke %in% c("Yes", "No"), ]  # drops a blank Smoke value that would otherwise make a 2x3 table instead of 2x2
 sex_smoke <- table(ucdavis2$Sex, ucdavis2$Smoke)
 

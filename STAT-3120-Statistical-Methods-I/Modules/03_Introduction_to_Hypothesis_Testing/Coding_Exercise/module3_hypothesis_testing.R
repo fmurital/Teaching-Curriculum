@@ -52,7 +52,7 @@ print(prop.test(x = c(x1, x2), n = c(n1, n2), alternative = "two.sided", conf.le
 ## Example 4: DCCT dataset, proportion with BMI12 <= 25.0, by therapy group
 ## H0: p_STD - p_EXP = 0   Ha: p_STD - p_EXP != 0, alpha = .10
 
-dcct <- read_excel("DCCT.xlsx")  # swap this path for a different dataset
+dcct <- read_excel("DCCT.xlsx")
 dcct$bmi_cat <- ifelse(dcct$BMI12 <= 25.0, 1, ifelse(dcct$BMI12 > 25.0, 0, NA))  # 1 = at/under 25, 0 = over 25
 
 cat("BMI12 <= 25.0, summary\n")
@@ -89,8 +89,8 @@ cat("t statistic =", ts, " df =", df, " 2-tailed p =", Pvalue2, " 1-tailed p =",
 ## Example 2: UC Davis undergraduate GPA vs. the national average (3.1)
 ## H0: mu = 3.1   Ha: mu != 3.1, alpha = .05
 
-ucd <- read.csv("UCDavis2.csv")  # swap this path for a different dataset
-gpa <- na.omit(ucd$GPA)  # change the column name to test a different variable
+ucd <- read.csv("UCDavis2.csv")
+gpa <- na.omit(ucd$GPA)
 
 summary_stats <- data.frame(
   N = length(gpa),

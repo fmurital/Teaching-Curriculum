@@ -53,7 +53,7 @@ dcct <- read_excel("DCCT.xlsx")
 cat("98% CI for Diastolic Blood Pressure, n = 1130\n")
 print(t.test(dcct$DBP00, conf.level = 0.98))
 
-set.seed(3120)  # fixed seed so slice_sample() draws the same rows every run; change n below for a different sample size
+set.seed(3120)  # fixed seed so slice_sample() draws the same rows every run
 dcctSRS22 <- dcct %>% slice_sample(n = 22)
 cat("98% CI for Diastolic Blood Pressure, n = 22\n")
 print(t.test(dcctSRS22$DBP00, conf.level = 0.98))

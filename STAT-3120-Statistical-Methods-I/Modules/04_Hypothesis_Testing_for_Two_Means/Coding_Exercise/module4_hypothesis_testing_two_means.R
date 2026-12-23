@@ -17,7 +17,7 @@ library(nortest)
 ## Example: tutoring program, exam scores before/after, n = 226
 ## H0: mu_diff = 0   Ha: mu_diff != 0, alpha = .05
 
-exam <- read.csv("Exam.csv")  # swap this path for a different dataset
+exam <- read.csv("Exam.csv")
 
 cat("Exam 1 / Exam 2 summary\n")
 print(summary(exam[, c("exam1", "exam2")]))
@@ -46,7 +46,7 @@ print(t.test(x = exam$exam2, y = exam$exam1, paired = TRUE, alternative = "two.s
 ## rate (posthr), n = 106
 ## H0: mu_exercise - mu_control = 0   Ha: mu_exercise - mu_control != 0
 
-stest <- read.csv("stresstest.csv")  # swap this path for a different dataset
+stest <- read.csv("stresstest.csv")
 
 cat("Post-intervention heart rate, summary by group\n")
 print(aggregate(posthr ~ exercise, data = stest, FUN = function(x) c(
@@ -105,7 +105,7 @@ print(t.test(x = stest$posthr, y = stest$prehr, paired = TRUE, alternative = "tw
 ## (schtyp: 1 = public, 2 = private), n = 200
 ## H0: mu_public - mu_private = 0   Ha: mu_public - mu_private != 0, alpha = .05
 
-hsb2 <- read_excel("hsb2.xls")  # swap this path for a different dataset
+hsb2 <- read_excel("hsb2.xls")
 
 cat("hsb2 math score, summary by school type\n")
 print(by(hsb2$math, hsb2$schtyp, summary))
