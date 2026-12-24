@@ -24,13 +24,6 @@ as part of a longer-term goal to build out a fully accessible version
 of the course; the current Survival Analysis and Decision Trees
 modules in this repo should be treated as provisional until then.
 
-Dr. Ayo (a former PhD student who took this course, now a colleague)
-shared their own course notes as a cross-reference for how the
-material has been taught; those notes are cited where they informed a
-specific module's presentation, in `Curriculum_Resources/Shared_Colleague_Notes/`
-(private repo only, since they are someone else's personal teaching
-material, not meant for redistribution to students).
-
 This course has been taught by multiple colleagues over several
 semesters; the expanded slides and added materials in this repo build
 on that existing shell rather than replacing it.
