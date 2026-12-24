@@ -65,7 +65,7 @@ In addition to these books, students may use the lecture materials,
 third-party online documentation, and extra reading material handed out
 in class.
 
-**Required Software:** R/RStudio.
+**Required Software:** Students may use Python, R, or SAS for coursework. Course demonstrations are given in R/RStudio.
 
 ## Course Requirements and Assignments
 

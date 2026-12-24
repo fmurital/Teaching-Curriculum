@@ -8,6 +8,8 @@ methods serve, the n x p data matrix notation used all semester, and
 two worked examples (the Swiss bank notes and a gene expression
 dataset) that preview most of the course's later methods.
 
-- `Lecture_Slides/`: expanded from the original course shell's
-  Lecture 1 deck, within the scope of its existing content. See
+- `Lecture_Slides/`: rebuilt to mirror the original course shell's
+  Lecture 1 deck directly, including its real data-visualization figures
+  (Hidalgo stamp histograms, Swiss bank notes scatterplots, Golub gene
+  expression heatmap and scatterplot matrices). See
   `Curriculum_Resources/References/README.md` for full course credit.
