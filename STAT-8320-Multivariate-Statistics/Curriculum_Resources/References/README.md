@@ -14,15 +14,7 @@ chapter-level citations.
 
 This course's synchronous-online D2L shell was developed by Dr. Sherry
 Ni (Director, School of Data Science and Analytics), primarily using
-Dr. Zhang's 2023 offering of STAT 8320. Dr. Zhang's materials did not
-cover Survival Analysis or Decision Trees, both part of the official
-course description, so Dr. Ni supplemented the shell with materials on
-those two topics from other courses. Sung Hee Park, co-secondary
-instructor for this section, plans to add his own Survival Analysis
-(Week 12) and Decision Trees (Week 13) materials later in the semester
-as part of a longer-term goal to build out a fully accessible version
-of the course; the current Survival Analysis and Decision Trees
-modules in this repo should be treated as provisional until then.
+Dr. Zhang's 2023 offering of STAT 8320.
 
 This course has been taught by multiple colleagues over several
 semesters; the expanded slides and added materials in this repo build
