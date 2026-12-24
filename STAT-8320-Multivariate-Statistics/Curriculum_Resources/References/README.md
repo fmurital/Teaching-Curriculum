@@ -5,9 +5,7 @@ Wichern, D. W. *Applied Multivariate Statistical Analysis*. 6th ed.
 (Classic Version). Pearson, 2018. ISBN 978-0-13-499539-7.
 
 The syllabus also lists three additional reference textbooks (Rencher
-& Christensen; Everitt & Hothorn; Izenman), requested from the
-university; materials from those will be incorporated if and when
-e-copies become available. See each module's own `References/` for
+& Christensen; Everitt & Hothorn; Izenman). See each module's own `References/` for
 chapter-level citations.
 
 ## Course materials attribution
