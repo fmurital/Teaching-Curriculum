@@ -33,15 +33,4 @@ real-world datasets. **Prerequisite:** STAT 8120 and STAT 8210.
 
 ## Status
 
-This public repo deliberately holds less than this course's usual
-build: lecture slides and course information only. Assignments,
-in-class activities, coding exercises, practice questions, the
-midterm's question bank, solutions, and the final project's staged
-checkpoints all live in the private repo, with no exceptions for
-partial leakage. Each module's lecture slides are an expanded version
-of the official course shell's existing slides (built primarily from
-Dr. Zhang's 2023 offering, with Survival Analysis and Decision Trees
-material added by Dr. Sherry Ni from other courses); see
-[Curriculum Resources](Curriculum_Resources/README.md) for full
-attribution. Every expansion stays within the scope of the existing
-slide content rather than introducing new material.
+Still Building! Updates will be communicated in class.
