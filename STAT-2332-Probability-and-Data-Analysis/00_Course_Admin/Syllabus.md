@@ -14,7 +14,7 @@
 
 **Term:** Spring 2027 (January 11 - May 3, 2027)
 
-**Prerequisite:** MATH 1190 or MATH 1179 (per the current KSU catalog; confirm against the coordinator's Spring 2027 syllabus, which governs).
+**Prerequisite:** MATH 1190 or MATH 1179 
 
 ## Course Description
 
