@@ -11,17 +11,10 @@ Kennesaw State University, College of Computing and Software
 Engineering, School of Data Science and Analytics.
 Instructor: Faruk Muritala.
 
-## Important: this course is coordinated
+## Course coordination
 
-STAT 2332 is a coordinated course. Course materials, including the
-common syllabus, assessments, and pacing, come from the course
-coordinator, Bowen Cheek. This repository holds my own section-level
-material only: my session plans, my worked examples, and anything I add
-on top of the coordinated materials. It does not replace them, and where
-the two differ, the coordinated materials govern.
-
-Both sections share one set of materials, which is why they share one
-folder here.
+STAT 2332 is coordinated by Bowen Cheek. Both sections share one set of
+materials, which is why they share one folder here.
 
 ## Navigation
 
@@ -43,6 +36,6 @@ using probability and simulation, and the fundamentals of statistical
 inference. Technology is integrated into each theme, and the statistical
 software package used is chosen by the instructor.
 
-**Prerequisite:** MATH 1190 or MATH 1179 (per the current KSU catalog; the coordinator's syllabus governs if it differs).
+**Prerequisite:** MATH 1190 or MATH 1179.
 
 Both sections meet in the Academic Building, Room 320, Marietta Campus, January 11 to May 3, 2027.
