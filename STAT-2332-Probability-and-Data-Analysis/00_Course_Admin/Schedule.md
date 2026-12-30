@@ -8,6 +8,3 @@ roughly 44 sessions across the term.
 |---------|------|
 | 02 | 11:30 AM to 12:25 PM |
 | 04 | 1:50 PM to 2:45 PM |
-
-The session by session calendar comes from the course coordinator. This
-file holds it once released, plus any section-level notes of my own.
