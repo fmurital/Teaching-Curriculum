@@ -30,7 +30,3 @@ real-world datasets. **Prerequisite:** STAT 8120 and STAT 8210.
   - [Module 10: Survival Analysis](Modules/10_Survival_Analysis/)
   - [Module 11: Decision Trees, Random Forests, and Boosting](Modules/11_Decision_Trees_Random_Forests_and_Boosting/)
 - [Curriculum Resources](Curriculum_Resources/)
-
-## Status
-
-Still Building! Updates will be communicated in class.
