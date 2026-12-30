@@ -1,14 +1,10 @@
 # STAT 2332: Probability and Data Analysis
 ## Course Syllabus, Spring 2027
 
-**This is a skeleton.** STAT 2332 is coordinated by Bowen Cheek, and the
-common syllabus she issues governs. The fields below are placeholders so
-that my section-specific details have somewhere to live.
-
 **Instructor:** Faruk Muritala
-**Email:** [KSU address, to be issued]
-**Office Location:** TBA
-**Office Hours:** TBA
+**Email:** fmurital@kennesaw.edu
+**Office Location:**  In-person at J-1126 or virtually through Microsoft Teams
+**Office Hours:** Tuesday, 12:35 pm - 1:05 pm (Virtually), Wednesday, 03:00 pm - 4:00 pm, & Thursday, 12:35 pm - 1:05 pm (Virtually)
 **Preferred method of communication:** D2L or email
 
 | Section | CRN | Days | Time | Room | Campus |
