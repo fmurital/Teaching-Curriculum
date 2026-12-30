@@ -32,11 +32,3 @@ emphasis on statistical coding software and real-world datasets.
 - [Final Project](Final_Project/)
 - [Curriculum Resources](Curriculum_Resources/)
 
-## Status
-
-Built module by module from a current STAT 3120 section's materials,
-shared by a colleague who has taught this course. The content stays
-as it was built, with R added alongside SAS where the original used
-SAS. Homework and quizzes are auto-graded in D2L; only the midterm and
-final project are graded by hand. Each module's own README shows
-where it stands.
