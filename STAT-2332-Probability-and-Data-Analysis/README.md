@@ -46,8 +46,3 @@ software package used is chosen by the instructor.
 **Prerequisite:** MATH 1190 or MATH 1179 (per the current KSU catalog; the coordinator's syllabus governs if it differs).
 
 Both sections meet in the Academic Building, Room 320, Marietta Campus, January 11 to May 3, 2027.
-
-## Status
-
-Shell only. Content is added once the coordinator's materials for Spring
-2027 are released.
