@@ -2,14 +2,14 @@
 ## Course Syllabus, Spring 2027
 
 **Instructor:** Faruk Muritala
-**Email:** fmurital@students.kennesaw.edu
-**Office Location:** TBA
-**Office Hours:** By appointment (email to schedule)
-**Preferred method of communication:** D2L or email. Please include the course and section number in your message.
+**Email:** fmurital@kennesaw.edu
+**Office Location:** In-person at J-1126 or virtually through Microsoft Teams
+**Office Hours:** Wednesday, 03:00 pm - 4:00 pm & Thursdays, 12:35 pm - 1:05 pm (Virtually)
+**Preferred method of communication:** D2L or email (fmurital@kennesaw.edu) is the best way to reach me. Please include "DATA 3230" in your message when you send one.
 
 **Section:** DATA 3230-01
 **Meeting Days and Time:** Tuesday and Thursday, 11:10 AM to 12:30 PM
-**Room:** Atrium Building, Room 2116, Marietta Campus
+**Room:** Atrium Building, Room 2116 (J2116), Marietta Campus
 **Term:** Spring 2027 (January 11 - May 3, 2027)
 **Modality:** Face to face
 
@@ -103,7 +103,7 @@ Students should retain copies of all graded work for the duration of the semeste
 
 ## Policy on the Use of Artificial Intelligence
 
-AI use is allowed, but not required. You are welcome to use AI tools in this course, including for writing R code. You should know that these tools regularly produce code that runs and still draws the wrong chart, and that they will happily invent a function argument that does not exist. You are responsible for any inaccurate, misleading, or faulty content you submit, regardless of where it came from. If you use an AI tool for any part of an assignment, project, or quiz, credit its contribution in your submission: what you used it for, and what you changed or verified yourself. Submitting AI-assisted work without that acknowledgment is treated as academic dishonesty under the KSU Code of Academic Integrity, the same as any other uncredited source.
+**AI use is strongly restricted in this course.** AI tools may only be used in a limited, disclosed way: to help debug R code you have already written yourself, or to look up the syntax of a function or package you are already using. AI may not be used to write your R code from a prompt, to generate a visualization for you, or to write the interpretation, reasoning, or written discussion portion of any quiz, major assignment, midterm project, or final project. The reasoning behind why a particular chart or design choice was made has to be your own; it is easy to tell the difference between a student's own reasoning about a visualization and AI-generated interpretation. If you use an AI tool for a permitted purpose above, you must disclose it and briefly describe how you used it in your submission. Undisclosed use of AI, or use beyond what is permitted here, is a violation of the KSU Code of Academic Integrity.
 
 ## Academic Integrity Concerning Group Chats and Related Technology
 
